@@ -1,5 +1,7 @@
 # yfinance-mcp
 
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-in_use-009688?logo=fastapi&logoColor=white) ![uvicorn](https://img.shields.io/badge/uvicorn-in_use-499848) ![pytest](https://img.shields.io/badge/pytest-in_use-0A9EDC?logo=pytest&logoColor=white) ![pylint](https://img.shields.io/badge/pylint-in_use-yellow) ![pandas](https://img.shields.io/badge/pandas-in_use-150458?logo=pandas&logoColor=white) ![yfinance](https://img.shields.io/badge/yfinance-in_use-400080) ![Vercel](https://img.shields.io/badge/Vercel-deploy-000000?logo=vercel&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI-2088FF?logo=githubactions&logoColor=white)
+
 Servidor **MCP (Model Context Protocol)** que expõe os dados do Yahoo Finance
 através da biblioteca [`yfinance`](https://github.com/ranaroussi/yfinance),
 construído com **FastAPI + FastMCP** e pronto para deploy na **Vercel**.
@@ -200,3 +202,13 @@ claude mcp add --transport http yfinance https://<seu-projeto>.vercel.app/mcp
 Erros do yfinance (ticker inválido, sem dados disponíveis, falha de rede)
 propagam como erro de tool do MCP (`isError: true`) com a mensagem original,
 permitindo que o cliente/LLM trate o caso adequadamente.
+
+## Architecture overview
+
+```mermaid
+flowchart LR
+    repo["yfinance-mcp"]
+    repo --> d0["api/"]
+    repo --> d1["app/"]
+    repo --> d2["tests/"]
+```
